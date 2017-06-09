@@ -1,15 +1,16 @@
-````````<dependency>````````
-	````````<artifactId>httpclient</artifactId>````````
-	````````<groupId>org.apache.httpcomponents</groupId>````````
-	````````<version>4.5.2</version>````````
-````````</dependency>````````
-````````<dependency>````````
-	````````<groupId>org.apache.httpcomponents</groupId>````````
-	````````<artifactId>httpcore</artifactId>````````
-	````````<version>4.4.6</version>````````
-````````</dependency>````````
+1. maven依赖
+> ````````<dependency>````````
+> 	````````<artifactId>httpclient</artifactId>````````
+> 	````````<groupId>org.apache.httpcomponents</groupId>````````
+> 	````````<version>4.5.2</version>````````
+> ````````</dependency>````````
+> ````````<dependency>````````
+> 	````````<groupId>org.apache.httpcomponents</groupId>````````
+> 	````````<artifactId>httpcore</artifactId>````````
+> 	````````<version>4.4.6</version>````````
+> ````````</dependency>````````
 
-
+2.代码实现
 @Component
 public class ToutTiaoHttpConnectionManager {
 
