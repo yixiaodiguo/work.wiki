@@ -1,0 +1,20 @@
+1. 工具目录
+JAVA_HOME/bin/jvisualvm.exe
+
+2. jVisualvm远程监控tomcat
+1）修改远程tomcat的catalina.sh配置文件，在其中增加：
+<pre><code>JAVA_OPTS="${JAVA_OPTS} -server -Xms4096M -Xmx4096M -Xmn1536M -XX:PermSize=128M -XX:MaxPermSize=128M -Djava.awt.headless=true -Dfile.encoding=UTF-8 -Dcom.sun.management.jmxremote -Djava.rmi.server.hostname=172.25.34.4 -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.port=12111  -XX:OnError='jstack %p > stack0124.log' -XX:+PrintGCDetails -Xloggc:./gc.log -XX:+PrintGCApplicationStoppedTime"</code></pre>
+2） 打开jvisualvm，右键远程，选择添加远程主机
+3） 右键新建的主机，选择添加JMX连接，输入在tomcat中配置的端口即可。
+
+3、jvm优化建议
+本质上是减少GC的次数。
+如果是频繁创建对象的应用，可以适当增加新生代大小。常量较多可以增加持久代大小。对于单例较多的对象可以增加老生代大小。比如spring应用中。
+GC选择，在JDK5.0以后，JVM会根据当前系统配置进行判断。一般执行-Server命令便可以。gc包括三种策略：串行，并行，并发。
+吞吐量大大应用，一般采用并行收集，开启多个线程，加快gc的是否。
+响应速度高的应用，一般采用并发收集，比如应用服务器。
+     年老代建议配置为并发收集器，由于并发收集器不会压缩和整理磁盘碎片，因此建议配置：
+<pre><code>-XX:+UseConcMarkSweepGC  #并发收集年老代  
+ -XX:CMSInitiatingOccupancyFraction=80 # 表示年老代空间到80%时就开始执行CMS  
+ -XX:+UseCMSCompactAtFullCollection # 打开对年老代的压缩。可能会影响性能，但是可以消除内存碎片。   
+ -XX:CMSFullGCsBeforeCompaction=10 # 由于并发收集器不对内存空间进行压缩、整理，所以运行一段时间以后会产生“碎片”，使得运行效率降低。此参数设置运行次 </code></pre>
