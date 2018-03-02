@@ -14,4 +14,6 @@ Key promoter这款插件适合新手使用。当你点击鼠标一个功能的�
 4. FindBugs
 静态代码检索工具
 
-5. 
+5. Identifier Highlighter 高亮显示选中变量插件
+   不安装插件的时的快捷键是选中这个变量然后按Ctrl+F7，安装这个插件以后既可以和eclipse一样
+   设置高亮颜色：ctrl+alt+s 搜索Indentifier under caret 修改背景颜色
